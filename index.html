@@ -148,7 +148,8 @@
     .ex-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .ex-metrics.cardio-2 { grid-template-columns: repeat(2, 1fr); }
     .ex-metrics label { font-size: 10px; margin-bottom: 3px; }
-    .ex-metrics input { padding: 6px 8px; font-size: 12px; border-radius: 8px; }
+    .ex-metrics input, .ex-metrics select { padding: 6px 8px; font-size: 12px; border-radius: 8px; }
+    .ex-metrics .cardio-equip-field { grid-column: 1 / -1; }
     .ex-vol-badge {
       margin-top: 6px; font-size: 11px; font-weight: 600; color: #86efac;
       text-align: right;
@@ -473,12 +474,25 @@
 
           <!-- SE FOR MUSCULAÇÃO / HÍBRIDO -->
           <div id="musculacaoSection">
-            <label>Adicionar exercício (ou digite "Esteira" / "Bike" para bloco cardio)</label>
+            <label>Adicionar exercício</label>
             <div class="add-row">
-              <input type="text" id="newExerciseInput" placeholder="Ex: Supino reto, Esteira, Bike ergométrica..." />
+              <input type="text" id="newExerciseInput" placeholder="Ex: Supino reto, Agachamento, Remada..." />
               <button type="button" class="btn-outline-primary" id="addExerciseBtn" style="white-space:nowrap;">+ Add</button>
             </div>
             <div id="detectedPreview" class="muscle-tags-preview"></div>
+
+            <div style="margin-top:12px;">
+              <label for="cardioEquipSelect">Bloco de cardio — Equipamento</label>
+              <div class="add-row">
+                <select id="cardioEquipSelect">
+                  <option value="corrida">Esteira</option>
+                  <option value="transport">Transport</option>
+                  <option value="bike_ergo">Bike</option>
+                  <option value="escada">Escada</option>
+                </select>
+                <button type="button" class="btn-outline-primary" id="addCardioBtn" style="white-space:nowrap;">+ Add</button>
+              </div>
+            </div>
 
             <div id="exerciseListWrap" style="margin-top:12px;">
               <label style="display:flex; justify-content:space-between; align-items:center;">
@@ -1136,6 +1150,37 @@
       : `<span style="font-size:10px; color:var(--muted);">Nenhum grupo específico detectado</span>`;
   });
 
+  const CARDIO_EQUIP_OPTIONS = [
+    { type: 'corrida', label: 'Esteira' },
+    { type: 'transport', label: 'Transport' },
+    { type: 'bike_ergo', label: 'Bike' },
+    { type: 'escada', label: 'Escada' }
+  ];
+  const CARDIO_EQUIP_BY_TYPE = Object.fromEntries(CARDIO_EQUIP_OPTIONS.map(o => [o.type, o]));
+  const CARDIO_STANDARD_NAMES = new Set(CARDIO_EQUIP_OPTIONS.map(o => normalizeText(o.label)));
+
+  function getCardioEquipOptionValue(cardioType) {
+    if (cardioType === 'bike_rua') return 'bike_ergo';
+    return CARDIO_EQUIP_BY_TYPE[cardioType] ? cardioType : 'corrida';
+  }
+
+  function addCardioBlock() {
+    const sel = document.getElementById('cardioEquipSelect');
+    const opt = CARDIO_EQUIP_BY_TYPE[sel.value];
+    if (!opt) return;
+    currentExercises.push({
+      id: 'ex_' + Date.now() + Math.random().toString(36).slice(2, 5),
+      name: opt.label,
+      muscles: [],
+      cardioType: opt.type,
+      sets: '', reps: '', weight: '',
+      cardioMin: '', cardioDist: '',
+      done: true
+    });
+    renderExercisesList();
+  }
+  document.getElementById('addCardioBtn').addEventListener('click', addCardioBlock);
+
   function addExerciseFromInput() {
     const name = newExInput.value.trim();
     if (!name) return;
@@ -1179,14 +1224,19 @@
       card.className = 'exercise-card' + (ex.done ? ' done' : '') + (isCardio ? ' cardio-block' : '');
 
       const subText = isCardio
-        ? 'Bloco Cardio • Soma em ' + ({ corrida: 'Corrida', bike_rua: 'Bike Rua', bike_ergo: 'Bike Ergo.', transport: 'Transport', escada: 'Escada' })[ex.cardioType]
+        ? 'Bloco Cardio • Soma em ' + (({ corrida: 'Corrida', bike_rua: 'Bike Rua', bike_ergo: 'Bike Ergo.', transport: 'Transport', escada: 'Escada' })[ex.cardioType] || 'Cardio')
         : (ex.muscles && ex.muscles.length ? ex.muscles.map(m => MUSCLE_LABELS[m]).join(', ') : 'Grupo geral');
 
       let metricsHTML = '';
       if (isCardio) {
         const spd = calcAvgSpeed(ex.cardioType, ex.cardioDist, ex.cardioMin);
+        const selectedEquip = getCardioEquipOptionValue(ex.cardioType);
+        const equipOptsHTML = CARDIO_EQUIP_OPTIONS.map(o =>
+          `<option value="${o.type}"${o.type === selectedEquip ? ' selected' : ''}>${o.label}</option>`
+        ).join('');
         metricsHTML = `
           <div class="ex-metrics cardio-2">
+            <div class="cardio-equip-field"><label>Equipamento</label><select class="inp-cequip">${equipOptsHTML}</select></div>
             <div><label>Tempo (min)</label><input type="number" class="inp-cmin" min="0" placeholder="Ex: 5" value="${ex.cardioMin || ''}"></div>
             <div><label>${ex.cardioType === 'escada' ? 'Degraus' : 'Distância (km)'}</label><input type="number" class="inp-cdist" min="0" step="${ex.cardioType === 'escada' ? 1 : 0.1}" placeholder="${ex.cardioType === 'escada' ? 'Ex: 150' : 'Ex: 0.7'}" value="${ex.cardioDist || ''}"></div>
           </div>
@@ -1208,7 +1258,7 @@
         <div class="ex-header">
           <input type="checkbox" ${ex.done ? 'checked' : ''} />
           <div class="ex-info">
-            <span class="ex-name">${ex.name}</span>
+            <span class="ex-name">${safe(ex.name)}</span>
             <span class="ex-muscles">${subText}</span>
           </div>
           <button type="button" class="btn-remove" title="Remover">×</button>
@@ -1227,13 +1277,24 @@
       });
 
       if (isCardio) {
+        const cEquip = card.querySelector('.inp-cequip');
         const cMin = card.querySelector('.inp-cmin');
         const cDist = card.querySelector('.inp-cdist');
         const spdEl = card.querySelector('[data-spd]');
+        cEquip.addEventListener('change', () => {
+          const opt = CARDIO_EQUIP_BY_TYPE[cEquip.value];
+          if (!opt) return;
+          currentExercises[idx].cardioType = opt.type;
+          const curNorm = normalizeText(currentExercises[idx].name);
+          if (!curNorm || CARDIO_STANDARD_NAMES.has(curNorm) || detectCardioType(currentExercises[idx].name)) {
+            currentExercises[idx].name = opt.label;
+          }
+          renderExercisesList();
+        });
         const onCardioInput = () => {
           currentExercises[idx].cardioMin = cMin.value;
           currentExercises[idx].cardioDist = cDist.value;
-          const s = calcAvgSpeed(ex.cardioType, cDist.value, cMin.value);
+          const s = calcAvgSpeed(currentExercises[idx].cardioType, cDist.value, cMin.value);
           spdEl.textContent = s || '';
         };
         cMin.addEventListener('input', onCardioInput);
