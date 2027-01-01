@@ -385,6 +385,35 @@
   border-radius: 10px;
 }
 
+  
+  /* ===== Tema esportivo (para voltar, apague este bloco) ===== */
+  :root { --bg: #08090c; --card: #101116; --border: #23252c; --text: #ffffff; --muted: #9aa3b2; --primary: #c6f432; }
+  body { background: #08090c; }
+  header { background: #08090c; border-bottom: 0; }
+  .brand-icon { background: #c6f432; color: #000; }
+  .tab-pane::before { display: block; font-size: 42px; font-weight: 900; line-height: 1.05; white-space: pre; margin: 4px 0 18px; }
+  #tab-hoje::before { content: "TREINO\A DE HOJE"; }
+  #tab-corpo::before { content: "SEU\A CORPO"; }
+  #tab-semanas::before { content: "SUA\A SEMANA"; }
+  #tab-backup::before { content: "SEUS\A DADOS"; }
+  .card { background: transparent; border: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+  .subcard { background: transparent; border: 0; border-top: 1px solid #23252c; border-radius: 0; padding-left: 0; padding-right: 0; }
+  input[type="text"], input[type="number"], input[type="date"], textarea, select { background: #17191f; border-color: transparent; }
+  .slot-btn, .cat-btn, .sport-btn, .diet-btn, .pill-btn, .chip, .cardio-equip-btn { background: #17191f; border-color: transparent; border-radius: 99px; }
+  .slot-btn.active[data-slot], .cat-btn.active, .sport-btn.active, .pill-btn.active, .chip.active, .cardio-equip-btn.active { background: #c6f432; border-color: #c6f432; color: #000; }
+  .slot-btn.active[data-slot] small { color: #000; }
+  .exercise-card, .exercise-card.done, .exercise-card.cardio-block { background: transparent; border: 0; border-top: 1px solid #23252c; border-radius: 0; padding-left: 0; padding-right: 0; }
+  .ex-muscles, .m-tag, .kpi-sub, .speed-preview { color: #c6f432; }
+  .exercise-card input[type="checkbox"] { accent-color: #c6f432; }
+  .btn-primary { background: #c6f432; color: #000; border: 0; border-radius: 99px; min-height: 54px; }
+  .btn-outline-primary, .btn-secondary { border-radius: 99px; border-color: #3a3d46; }
+  .kpi-box { background: transparent; border: 0; border-top: 1px solid #23252c; border-radius: 0; text-align: left; }
+  .kpi-val { font-size: 28px; font-weight: 900; }
+  #kpiGrid > .kpi-box:first-child { grid-column: 1 / -1; border-top: 0; }
+  #kpiGrid > .kpi-box:first-child .kpi-val { font-size: 84px; line-height: 1; color: #c6f432; }
+  #kpiGrid > .kpi-box:last-child:nth-child(even) { grid-column: 1 / -1; }
+  nav.bottom-nav { background: #08090c; }
+  .nav-btn.active { color: #c6f432; }
   </style>
 </head>
 <body>

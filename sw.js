@@ -1,4 +1,4 @@
-const CACHE_NAME = 'athlete-os-teste-v13';
+const CACHE_NAME = 'athlete-os-teste-v14';
 const ASSETS = [
   './',
   './index.html',
