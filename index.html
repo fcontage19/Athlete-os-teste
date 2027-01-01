@@ -385,6 +385,46 @@
   border-radius: 10px;
 }
 
+  
+  /* ===== Tema esportivo (para voltar, apague este bloco) ===== */
+  :root { --bg: #08090c; --card: #101116; --border: #23252c; --text: #ffffff; --muted: #9aa3b2; --primary: #c6f432; --on: #000000; --field: #17191f; }
+  body { background: var(--bg); }
+  header { background: var(--bg); border-bottom: 0; }
+  .brand-icon { background: var(--primary); color: var(--on); }
+  .tab-pane::before { display: block; font-size: 42px; font-weight: 900; line-height: 1.05; white-space: pre; margin: 4px 0 18px; }
+  #tab-hoje::before { content: "TREINO\A DE HOJE"; }
+  #tab-corpo::before { content: "SEU\A CORPO"; }
+  #tab-semanas::before { content: "SUA\A SEMANA"; }
+  #tab-backup::before { content: "SEUS\A DADOS"; }
+  .card { background: transparent; border: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+  .subcard { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding-left: 0; padding-right: 0; }
+  input[type="text"], input[type="number"], input[type="date"], textarea, select { background: var(--field); border-color: transparent; }
+  .slot-btn, .cat-btn, .sport-btn, .diet-btn, .pill-btn, .chip, .cardio-equip-btn { background: var(--field); border-color: transparent; border-radius: 99px; }
+  .slot-btn.active[data-slot], .cat-btn.active, .sport-btn.active, .pill-btn.active, .chip.active, .cardio-equip-btn.active { background: var(--primary); border-color: var(--primary); color: var(--on); }
+  .slot-btn.active[data-slot] small { color: var(--on); }
+  .exercise-card, .exercise-card.done, .exercise-card.cardio-block { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding-left: 0; padding-right: 0; }
+  .ex-muscles, .m-tag, .kpi-sub, .speed-preview { color: var(--primary); }
+  .exercise-card input[type="checkbox"] { accent-color: var(--primary); }
+  .btn-primary { background: var(--primary); color: var(--on); border: 0; border-radius: 99px; min-height: 54px; }
+  .btn-outline-primary, .btn-secondary { border-radius: 99px; border-color: var(--border); }
+  .kpi-box { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; text-align: left; }
+  .kpi-val { font-size: 28px; font-weight: 900; }
+  #kpiGrid > .kpi-box:first-child { grid-column: 1 / -1; border-top: 0; }
+  #kpiGrid > .kpi-box:first-child .kpi-val { font-size: 84px; line-height: 1; color: var(--primary); }
+  #kpiGrid > .kpi-box:last-child:nth-child(even) { grid-column: 1 / -1; }
+  nav.bottom-nav { background: var(--bg); }
+  .nav-btn.active { color: var(--primary); }
+  
+  /* ===== Tema bege ===== */
+  :root[data-theme="bege"] { --bg: #efe7d6; --card: #f5efe2; --border: #d3c6a8; --text: #1f2a1c; --muted: #6c6855; --primary: #2f5233; --success: #3f6b32; --on: #f4eedf; --field: #e2d8c0; color-scheme: light; }
+  [data-theme="bege"] :is(.ex-metrics input, .cat-btn, .exercise-card input, .btn-secondary, .muscle-tooltip, .chart-box, .kpi-box) { color: var(--text); }
+  [data-theme="bege"] :is(.ex-metrics input, .muscle-tooltip, .calc-bar .chip, .btn-secondary, .badge-rest) { background: var(--field); }
+  [data-theme="bege"] :is(.ex-vol-badge, .speed-preview, .m-tag.cardio, .scale-hint, .body-label, .heat-legend, .badge) { color: var(--primary); }
+  [data-theme="bege"] .chip.active { background: var(--primary); color: var(--on); }
+  .tema-btn { width: 30px; height: 30px; flex: none; padding: 0; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; }
+  .tema-btn.active { outline: 2px solid var(--primary); outline-offset: 2px; }
+    [data-theme="bege"] .cat-btn.active { color: var(--on); }
+  .btn-outline-primary { background: var(--field); }
   </style>
 </head>
 <body>
@@ -397,7 +437,11 @@
       <span>Força • Híbrido • Aeróbico • Evolução</span>
     </div>
   </div>
-  <button id="installBtn" class="btn-install hidden">Instalar App</button>
+  <div style="display:flex; align-items:center; gap:10px; margin-left:auto;">
+    <button type="button" class="tema-btn" data-theme-opt="preto" aria-label="Tema preto" style="background:linear-gradient(135deg,#08090c 50%,#c6f432 50%)"></button>
+    <button type="button" class="tema-btn" data-theme-opt="bege" aria-label="Tema bege" style="background:linear-gradient(135deg,#efe7d6 50%,#2f5233 50%)"></button>
+    <button id="installBtn" class="btn-install hidden">Instalar App</button>
+  </div>
 </header>
 
 <div id="toast" class="toast">Registro salvo!</div>
@@ -1715,6 +1759,27 @@
   updateSlotLabels();
   loadDateEntry(dateInput.value);
   renderRecentTable();
+</script>
+<script>
+  // Tema escolhido neste aparelho
+  (function () {
+    var KEY = 'athlete_os_tema_teste';
+    function aplicar(t) {
+      document.documentElement.dataset.theme = t;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = t === 'bege' ? '#efe7d6' : '#08090c';
+      document.querySelectorAll('[data-theme-opt]').forEach(function (b) { b.classList.toggle('active', b.dataset.themeOpt === t); });
+    }
+    var atual = 'preto';
+    try { atual = localStorage.getItem(KEY) || 'preto'; } catch (e) {}
+    aplicar(atual);
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-theme-opt]');
+      if (!b) return;
+      aplicar(b.dataset.themeOpt);
+      try { localStorage.setItem(KEY, b.dataset.themeOpt); } catch (e) {}
+    });
+  })();
 </script>
 </body>
 </html>
