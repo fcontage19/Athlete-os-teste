@@ -385,6 +385,57 @@
   border-radius: 10px;
 }
 
+  /* ===== Tema esportivo (para voltar, apague este bloco) ===== */
+  :root { --bg: #08090c; --card: #101116; --border: #23252c; --text: #ffffff; --muted: #9aa3b2; --primary: #c6f432; --on: #000000; --field: #17191f; }
+  body { background: var(--bg); }
+  header { background: var(--bg); border-bottom: 0; }
+  .brand-icon { background: var(--primary); color: var(--on); }
+  .tab-pane::before { display: block; font-size: 42px; font-weight: 900; line-height: 1.05; white-space: pre; margin: 4px 0 18px; }
+  #tab-hoje::before { content: "TREINO\A DE HOJE"; }
+  #tab-corpo::before { content: "SEU\A CORPO"; }
+  #tab-semanas::before { content: "SUA\A SEMANA"; }
+  #tab-backup::before { content: "SEUS\A DADOS"; }
+  .card { background: transparent; border: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+  .subcard { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding-left: 0; padding-right: 0; }
+  input[type="text"], input[type="number"], input[type="date"], textarea, select { background: var(--field); border-color: transparent; }
+  .slot-btn, .cat-btn, .sport-btn, .diet-btn, .pill-btn, .chip, .cardio-equip-btn { background: var(--field); border-color: transparent; border-radius: 99px; }
+  .slot-btn.active[data-slot], .cat-btn.active, .sport-btn.active, .pill-btn.active, .chip.active, .cardio-equip-btn.active { background: var(--primary); border-color: var(--primary); color: var(--on); }
+  .slot-btn.active[data-slot] small { color: var(--on); }
+  .exercise-card, .exercise-card.done, .exercise-card.cardio-block { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding-left: 0; padding-right: 0; }
+  .ex-muscles, .m-tag, .kpi-sub, .speed-preview { color: var(--primary); }
+  .exercise-card input[type="checkbox"] { accent-color: var(--primary); }
+  .btn-primary { background: var(--primary); color: var(--on); border: 0; border-radius: 99px; min-height: 54px; }
+  .btn-outline-primary, .btn-secondary { border-radius: 99px; border-color: var(--border); }
+  .kpi-box { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; text-align: left; }
+  .kpi-val { font-size: 28px; font-weight: 900; }
+  #kpiGrid > .kpi-box:first-child { grid-column: 1 / -1; border-top: 0; }
+  #kpiGrid > .kpi-box:first-child .kpi-val { font-size: 84px; line-height: 1; color: var(--primary); }
+  #kpiGrid > .kpi-box:last-child:nth-child(even) { grid-column: 1 / -1; }
+  nav.bottom-nav { background: var(--bg); }
+  .nav-btn.active { color: var(--primary); }
+  
+  /* ===== Tema bege ===== */
+  :root[data-theme="bege"] { --bg: #efe7d6; --card: #f5efe2; --border: #d3c6a8; --text: #1f2a1c; --muted: #6c6855; --primary: #2f5233; --success: #3f6b32; --on: #f4eedf; --field: #e2d8c0; color-scheme: light; }
+  [data-theme="bege"] :is(.ex-metrics input, .cat-btn, .exercise-card input, .btn-secondary, .muscle-tooltip, .chart-box, .kpi-box) { color: var(--text); }
+  [data-theme="bege"] :is(.ex-metrics input, .muscle-tooltip, .calc-bar .chip, .btn-secondary, .badge-rest) { background: var(--field); }
+  [data-theme="bege"] :is(.ex-vol-badge, .speed-preview, .m-tag.cardio, .scale-hint, .body-label, .heat-legend, .badge) { color: var(--primary); }
+  [data-theme="bege"] .chip.active { background: var(--primary); color: var(--on); }
+  .tema-btn { width: 30px; height: 30px; flex: none; padding: 0; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; }
+  .tema-btn.active { outline: 2px solid var(--primary); outline-offset: 2px; }
+    [data-theme="bege"] .cat-btn.active { color: var(--on); }
+  .btn-outline-primary { background: var(--field); }
+    body:has(#tab-hoje:not(.active)) .temas { display: none !important; }
+    [data-theme="bege"] .btn-danger { color: #9b1c1c; border-color: #b96a6a; }
+    .kpi-box[data-mode] { cursor: pointer; }
+  .kpi-box[data-mode] .kpi-lbl::after { content: " ›"; color: var(--primary); font-weight: 800; }
+  .kpi-box.aberto { box-shadow: inset 0 -3px 0 var(--primary); }
+  .ico { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
+  .kpi-ico .ico { width: 38px; height: 38px; color: var(--primary); }
+    .ex-acoes { display: flex; gap: 6px; flex: none; }
+  .btn-mover { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 18px; cursor: pointer; }
+  .btn-mover:disabled { opacity: 0.25; }
+  header #periodSel { display: none; margin-left: auto; width: 128px; flex: none; padding: 8px; font-size: 13px; border-radius: 99px; }
+  body:has(#tab-semanas.active) header #periodSel, body:has(#tab-corpo.active) header #periodSel { display: block; }
   </style>
 </head>
 <body>
@@ -397,7 +448,12 @@
       <span>Força • Híbrido • Aeróbico • Evolução</span>
     </div>
   </div>
-  <button id="installBtn" class="btn-install hidden">Instalar App</button>
+  <div class="temas" style="display:flex; align-items:center; gap:10px; margin-left:auto;">
+    <button type="button" class="tema-btn" data-theme-opt="preto" aria-label="Tema preto" style="background:linear-gradient(135deg,#08090c 50%,#c6f432 50%)"></button>
+    <button type="button" class="tema-btn" data-theme-opt="bege" aria-label="Tema bege" style="background:linear-gradient(135deg,#efe7d6 50%,#2f5233 50%)"></button>
+    <button id="installBtn" class="btn-install hidden">Instalar App</button>
+  </div>
+  <select id="periodSel" aria-label="Escolher semana ou mês"></select>
 </header>
 
 <div id="toast" class="toast">Registro salvo!</div>
@@ -786,6 +842,11 @@
     <div class="card">
       <div class="card-title" id="weeklyTitle">Total Acumulado</div>
       <div class="kpi-grid" id="kpiGrid"></div>
+      <div id="evoBox" class="hidden" style="margin-top:14px;">
+        <div class="card-title" id="evoTitle"></div>
+        <div id="evoToggle" style="display:flex; gap:8px; margin-bottom:10px;"></div>
+        <div style="position:relative; height:220px;"><canvas id="evoChart"></canvas></div>
+      </div>
       <p id="kpiEmpty" class="hidden" style="font-size:13px; color:var(--muted); text-align:center;">Registre seu primeiro treino para destravar suas métricas.</p>
     </div>
 
@@ -850,6 +911,17 @@
 
 <script src="mapa-muscular.js"></script>
 <script>
+  const ICONS = {
+    corrida: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"><circle cx="31" cy="7" r="4.5" fill="currentColor" stroke="none"/><path d="M28 15L21 28" stroke-width="7"/><path d="M27 16L18 15L13 22"/><path d="M27 17L33 23L41 21"/><path d="M21 27L30 32L28 43"/><path d="M21 27L15 36L4 37"/></svg>',
+    natacao: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"><circle cx="35" cy="17" r="4.5" fill="currentColor" stroke="none"/><path d="M7 28L27 23" stroke-width="7"/><path d="M27 22L17 12L7 17"/><path d="M3 36q5-4 10 0t10 0t10 0t12 0" stroke-width="4"/><path d="M3 44q5-4 10 0t10 0t10 0t12 0" stroke-width="3"/></svg>',
+    bike_rua: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"><circle cx="10" cy="35" r="8" stroke-width="3"/><circle cx="38" cy="35" r="8" stroke-width="3"/><circle cx="30" cy="8" r="4.5" fill="currentColor" stroke="none"/><path d="M27 14L18 23L26 28L24 36" stroke-width="5"/><path d="M27 15L33 22L40 21" stroke-width="4"/><path d="M18 25L10 35M26 28L38 35" stroke-width="3"/></svg>',
+    bike_ergo: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"><circle cx="34" cy="34" r="9" stroke-width="3"/><circle cx="22" cy="8" r="4.5" fill="currentColor" stroke="none"/><path d="M20 15L16 26L27 28L30 36"/><path d="M21 17L35 19" stroke-width="4"/><path d="M8 25H19M14 25L12 43M7 43H44M34 34L38 16H43" stroke-width="3"/></svg>',
+    transport: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"><circle cx="24" cy="7" r="4.5" fill="currentColor" stroke="none"/><path d="M24 14V28" stroke-width="6"/><path d="M24 17L16 25L12 19M24 17L33 22L37 13" stroke-width="4"/><path d="M24 27L17 34L14 40M24 27L32 32L33 39"/><path d="M7 42H21M27 41H41M12 19L20 44M37 13L30 44" stroke-width="3"/></svg>',
+    escada: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"><circle cx="21" cy="6" r="4.5" fill="currentColor" stroke="none"/><path d="M20 13L17 25" stroke-width="6"/><path d="M20 14L29 19L35 16" stroke-width="4"/><path d="M17 24L27 25L27 34M17 24L12 33L6 38"/><path d="M8 45H20V38H30V31H40V24H46" stroke-width="4"/></svg>',
+    musculacao: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"><circle cx="24" cy="14" r="4.5" fill="currentColor" stroke="none"/><path d="M24 20V31" stroke-width="8"/><path d="M22 23L13 20V9M26 23L35 20V9"/><path d="M4 9H44" stroke-width="3"/><path d="M7 3V15M41 3V15" stroke-width="5"/><path d="M23 30L16 36V45M25 30L32 36V45"/></svg>',
+    outros: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"><circle cx="24" cy="8" r="4.5" fill="currentColor" stroke="none"/><path d="M24 15V30" stroke-width="7"/><path d="M23 18L12 8M25 18L36 8"/><path d="M23 29L13 43M25 29L35 43"/></svg>',
+    rest: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"><circle cx="9" cy="24" r="4.5" fill="currentColor" stroke="none"/><path d="M15 29H32L38 22L43 31" stroke-width="6"/><path d="M4 38H45M4 20V45M44 38V45" stroke-width="4"/><path d="M27 6H36L27 15H36" stroke-width="3"/></svg>'
+  };
   const MUSCLE_LABELS = {
     peito: 'Peitoral', costas: 'Costas', ombros: 'Ombros',
     biceps: 'Bíceps', triceps: 'Tríceps', abdomen: 'Abdômen',
@@ -958,6 +1030,29 @@
     const d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
+  let periodPick = ''; // '', 'w:2026-12-28' ou 'm:2026-12'
+  const inPick = k => periodPick[0] === 'w' ? getWeekKey(k) === periodPick.slice(2) : k.startsWith(periodPick.slice(2));
+  const monthName = m => new Date(m + '-15T12:00:00').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
+
+  // Lista só semanas e meses com registro, do mais novo para o mais antigo
+  function fillPeriods() {
+    const keys = Object.keys(entries);
+    const uniq = list => [...new Set(list)].sort().reverse();
+    const opt = (v, t) => `<option value="${v}">${t}</option>`;
+    const sel = document.getElementById('periodSel');
+    sel.innerHTML = opt('', 'Período') +
+      `<optgroup label="Semanas">${uniq(keys.map(getWeekKey)).map(w => opt('w:' + w, 'Sem. ' + formatBR(w))).join('')}</optgroup>` +
+      `<optgroup label="Meses">${uniq(keys.map(k => k.slice(0, 7))).map(m => opt('m:' + m, monthName(m).slice(0, 3) + ' ' + m.slice(0, 4))).join('')}</optgroup>`;
+    sel.value = periodPick;
+    document.querySelectorAll('.pill-btn[data-period]').forEach(b => b.classList.toggle('active', !periodPick && b.dataset.period === weekPeriod));
+    document.querySelectorAll('.pill-btn[data-range]').forEach(b => b.classList.toggle('active', !periodPick && b.dataset.range === bodyRange));
+  }
+  document.getElementById('periodSel').addEventListener('change', ev => {
+    periodPick = ev.target.value;
+    fillPeriods();
+    if (document.getElementById('tab-corpo').classList.contains('active')) renderBodyMap(); else renderWeekly();
+  });
+
   function getWeekKey(dateStr) {
     const [y, m, d] = dateStr.split('-').map(Number);
     const dt = new Date(Date.UTC(y, m - 1, d));
@@ -999,8 +1094,8 @@
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-      if (btn.dataset.tab === 'corpo') renderBodyMap();
-      if (btn.dataset.tab === 'semanas') renderWeekly();
+      if (btn.dataset.tab === 'corpo') { fillPeriods(); renderBodyMap(); }
+      if (btn.dataset.tab === 'semanas') { fillPeriods(); renderWeekly(); }
     });
   });
 
@@ -1250,7 +1345,11 @@
             <span class="ex-name">${safe(ex.name)}</span>
             <span class="ex-muscles">${subText}</span>
           </div>
-          <button type="button" class="btn-remove" title="Remover">×</button>
+          <div class="ex-acoes">
+            <button type="button" class="btn-mover" data-dir="-1" aria-label="Subir exercício" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="btn-mover" data-dir="1" aria-label="Descer exercício" ${idx === currentExercises.length - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" class="btn-remove" title="Remover">×</button>
+          </div>
         </div>
         ${metricsHTML}
       `;
@@ -1260,6 +1359,12 @@
         card.classList.toggle('done', e.target.checked);
         updateDailyVolumeBadge();
       });
+      card.querySelectorAll('.btn-mover').forEach(b => b.addEventListener('click', () => {
+        const to = idx + Number(b.dataset.dir);
+        if (to < 0 || to >= currentExercises.length) return;
+        [currentExercises[idx], currentExercises[to]] = [currentExercises[to], currentExercises[idx]];
+        renderExercisesList();
+      }));
       card.querySelector('.btn-remove').addEventListener('click', () => {
         currentExercises.splice(idx, 1);
         renderExercisesList();
@@ -1488,7 +1593,7 @@
       return `
         <tr onclick="dateInput.value='${k}'; loadDateEntry('${k}'); window.scrollTo({top:0, behavior:'smooth'});" style="cursor:pointer;">
           <td>${formatBR(k)}</td>
-          <td><span class="badge badge-${e.category}">${safe(e.workoutName || e.category)}</span></td>
+          <td><span class="badge badge-${e.category}">${ICONS[e.category === 'esporte' ? e.sport : (e.category === 'rest' ? 'rest' : 'musculacao')] || ICONS.outros} ${safe(e.workoutName || e.category)}</span></td>
           <td>${e.duration > 0 ? e.duration + ' min' : '-'}</td>
           <td>${extra}</td>
           <td>${dietTxt}</td>
@@ -1504,6 +1609,8 @@
       document.querySelectorAll('.pill-btn:not([data-period])').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       bodyRange = btn.dataset.range;
+      periodPick = '';
+      fillPeriods();
       renderBodyMap();
     });
   });
@@ -1525,11 +1632,11 @@
     if (!map) return;
     const today = new Date();
     const age = k => (today - new Date(k + 'T12:00:00')) / 86400000;
-    const keys = Object.keys(entries).filter(k => bodyRange === 'all' || age(k) <= Number(bodyRange));
+    const keys = Object.keys(entries).filter(k => periodPick ? inPick(k) : (bodyRange === 'all' || age(k) <= Number(bodyRange)));
     const data = {};
     keys.forEach(k => { data[k] = { date: k, sessions: sessionsOf(entries[k]) }; });
     const logs = keys.length ? map.parseAthleteOSData(data).logs : [];
-    const weeks = bodyRange === 'all' ? Math.max(1, ...keys.map(k => age(k) / 7)) : Number(bodyRange) / 7;
+    const weeks = periodPick ? (periodPick[0] === 'w' ? 1 : 30 / 7) : bodyRange === 'all' ? Math.max(1, ...keys.map(k => age(k) / 7)) : Number(bodyRange) / 7;
     const config = { ...map.HEATMAP_CONFIG, countMode, secondaryWeight: secWeight };
     config.maxWeeklyVolume = map.HEATMAP_CONFIG.maxWeeklyVolume * weeks;
     map.renderMuscleHeatmap(map.calculateMuscleVolume(logs, config), config);
@@ -1548,12 +1655,87 @@
   document.querySelectorAll('.pill-btn[data-period]').forEach(btn => {
     btn.addEventListener('click', () => {
       weekPeriod = btn.dataset.period;
+      periodPick = '';
+      fillPeriods();
       document.querySelectorAll('.pill-btn[data-period]').forEach(b => b.classList.toggle('active', b === btn));
       renderWeekly();
     });
   });
 
+  let evoMode = '', evoPace = false, evoChart = null, evoDays = [];
+
+  // Um ponto por treino que tenha a modalidade, em ordem de data
+  function renderEvo(days) {
+    evoDays = days;
+    const box = document.getElementById('evoBox');
+    document.querySelectorAll('#kpiGrid [data-mode]').forEach(c => c.classList.toggle('aberto', c.dataset.mode === evoMode));
+    const points = [];
+    if (evoMode) days.forEach(k => sessionsOf(entries[k]).forEach(s => {
+      const t = newTotals();
+      addDay(t, { sessions: [s] });
+      const m = t.mode[evoMode];
+      if (m) points.push({ k, m });
+    }));
+    box.classList.toggle('hidden', !points.length);
+    if (evoChart) { evoChart.destroy(); evoChart = null; }
+    if (!points.length) return;
+
+    const info = MODES.find(x => x[0] === evoMode);
+    const onlyOne = ['escada', 'outros', 'musculacao'].includes(evoMode);
+    const pace = evoPace && !onlyOne;
+    const perPace = evoMode === 'corrida' ? 1 : (evoMode === 'natacao' ? 100 : 0); // 0 = km/h
+    const unit = evoMode === 'natacao' ? 'm' : 'km';
+    const spdName = perPace ? 'Ritmo' : 'Velocidade';
+    const spdUnit = evoMode === 'corrida' ? 'min/km' : (evoMode === 'natacao' ? 'min/100m' : 'km/h');
+    const mmss = v => { const sec = Math.round(v * 60); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
+    const data = points.map(({ m }) => {
+      if (evoMode === 'escada') return m.dist > 0 ? +(m.dist / 15).toFixed(1) : null;
+      if (evoMode === 'outros' || evoMode === 'musculacao') return m.min || null;
+      if (!pace) return m.dist || null;
+      if (!m.spdDist || !m.spdMin) return null;
+      return perPace ? m.spdMin / (m.spdDist / perPace) : +(m.spdDist / (m.spdMin / 60)).toFixed(1);
+    });
+
+    document.getElementById('evoTitle').innerHTML = `${ICONS[evoMode]} Evolução • ${info[1]}${evoMode === 'musculacao' ? ' (minutos de treino)' : ''}`;
+    document.getElementById('evoToggle').innerHTML = onlyOne ? '' :
+      `<button type="button" class="chip${pace ? '' : ' active'}" data-evo="dist">Distância (${unit})</button>` +
+      `<button type="button" class="chip${pace ? ' active' : ''}" data-evo="pace">${spdName} (${spdUnit})</button>`;
+    if (typeof Chart === 'undefined') return;
+    const css = getComputedStyle(document.documentElement);
+    const color = css.getPropertyValue('--primary').trim(), muted = css.getPropertyValue('--muted').trim();
+    const isPace = pace && perPace;
+    evoChart = new Chart(document.getElementById('evoChart'), {
+      type: 'line',
+      data: { labels: points.map(p => formatBR(p.k)), datasets: [{ data, borderColor: color, backgroundColor: color, pointRadius: 5, spanGaps: true, tension: 0.2 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: isPace ? { label: c => mmss(c.parsed.y) + ' ' + spdUnit } : {} } },
+        scales: {
+          x: { ticks: { color: muted } },
+          // no ritmo, menor é melhor: o eixo é invertido para a melhora subir
+          y: { reverse: !!isPace, ticks: { color: muted, callback: v => isPace ? mmss(v) : v } }
+        }
+      }
+    });
+  }
+
+  document.getElementById('kpiGrid').addEventListener('click', ev => {
+    const c = ev.target.closest('[data-mode]');
+    if (!c) return;
+    evoMode = evoMode === c.dataset.mode ? '' : c.dataset.mode;
+    evoPace = false;
+    renderEvo(evoDays);
+    if (evoMode) document.getElementById('evoBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  document.getElementById('evoToggle').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-evo]');
+    if (!b) return;
+    evoPace = b.dataset.evo === 'pace';
+    renderEvo(evoDays);
+  });
+
   const MODES = [
+    ['musculacao', 'Musculação', 'Musculação', 'min'],
     ['corrida', 'Corrida / Esteira', 'Corrida', 'km'], ['natacao', 'Natação', 'Natação', 'm'],
     ['bike_rua', 'Bike Rua', 'Bike Rua', 'km'], ['bike_ergo', 'Bike Ergo.', 'Bike Ergo.', 'km'],
     ['outros', 'Outros Esportes', 'Outros', 'min'], ['transport', 'Transport', 'Transport', 'km'],
@@ -1574,6 +1756,10 @@
     sessionsOf(e).forEach(s => {
       t.sessions++; t.min += num(s.duration);
       if (s.category === 'esporte') return addMode(t, s.sport, s.distance, s.duration);
+      if (s.category === 'musculacao') {
+        addMode(t, 'musculacao', 0, s.duration);
+        t.mode.musculacao.count = (t.mode.musculacao.count || 0) + 1;
+      }
       (s.exercises || []).forEach(x => {
         if (!x.done) return;
         const cardio = x.cardioType || detectCardioType(x.name);
@@ -1592,6 +1778,7 @@
   function modeValue(t, key, unit) {
     const m = t.mode[key];
     if (!m) return null;
+    if (key === 'musculacao') return m.min > 0 ? m.min + ' min' : (m.count || 0) + ' treino(s)';
     if (key === 'escada') return m.dist > 0 ? br(m.dist / 15) : (m.min > 0 ? m.min + ' min' : null);
     if (unit !== 'min' && m.dist > 0) return (unit === 'km' ? br(m.dist) : br(m.dist, 0)) + ' ' + unit;
     return m.min > 0 ? m.min + ' min' : null;
@@ -1604,7 +1791,7 @@
       d.setDate(d.getDate() - (Number(weekPeriod) - 1));
       since = d.toISOString().slice(0, 10);
     }
-    const days = Object.keys(entries).sort().filter(k => !since || (k >= since && k <= today));
+    const days = Object.keys(entries).sort().filter(k => periodPick ? inPick(k) : (!since || (k >= since && k <= today)));
     const total = newTotals(), weeks = {};
     days.forEach(k => {
       const wk = getWeekKey(k);
@@ -1612,10 +1799,10 @@
       addDay(weeks[wk] || (weeks[wk] = newTotals()), entries[k]);
     });
 
-    document.getElementById('weeklyTitle').textContent = weekPeriod === 'all' ? 'Total Acumulado' : `Resumo • ${weekPeriod} dias`;
+    document.getElementById('weeklyTitle').textContent = periodPick ? (periodPick[0] === 'w' ? 'Semana de ' + formatBR(periodPick.slice(2)) : monthName(periodPick.slice(2))) : weekPeriod === 'all' ? 'Total Acumulado' : `Resumo • ${weekPeriod} dias`;
 
     const cards = [];
-    const card = (val, lbl, sub) => cards.push(`<div class="kpi-box"><div class="kpi-val">${val}</div><div class="kpi-lbl">${lbl}</div>${sub ? `<div class="kpi-sub">${sub}</div>` : ''}</div>`);
+    const card = (val, lbl, sub, key) => cards.push(`<div class="kpi-box"${key ? ` data-mode="${key}"` : ''}>${key ? `<div class="kpi-ico">${ICONS[key]}</div>` : ''}<div class="kpi-val">${val}</div><div class="kpi-lbl">${lbl}</div>${sub ? `<div class="kpi-sub">${sub}</div>` : ''}</div>`);
     if (days.length) {
       card(total.sessions, 'Treinos + Esportes');
       card(br(total.min / 60) + 'h', 'Tempo Total');
@@ -1624,11 +1811,12 @@
         const v = modeValue(total, key, unit);
         if (v === null) return;
         const m = total.mode[key];
-        const sub = ['outros', 'escada'].includes(key) ? '' : calcAvgSpeed(key, m.spdDist, m.spdMin);
-        card(v, label, sub);
+        const sub = key === 'musculacao' ? m.count + ' treino(s)' : ['outros', 'escada'].includes(key) ? '' : calcAvgSpeed(key, m.spdDist, m.spdMin);
+        card(v, label, sub, key);
       });
     }
     document.getElementById('kpiGrid').innerHTML = cards.join('');
+    renderEvo(days);
     document.getElementById('kpiEmpty').classList.toggle('hidden', cards.length > 0);
 
     // colunas: [título, função que devolve o valor ou null, fixa]
@@ -1715,6 +1903,27 @@
   updateSlotLabels();
   loadDateEntry(dateInput.value);
   renderRecentTable();
+</script>
+<script>
+  // Tema escolhido neste aparelho
+  (function () {
+    var KEY = 'athlete_os_tema_teste';
+    function aplicar(t) {
+      document.documentElement.dataset.theme = t;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = t === 'bege' ? '#efe7d6' : '#08090c';
+      document.querySelectorAll('[data-theme-opt]').forEach(function (b) { b.classList.toggle('active', b.dataset.themeOpt === t); });
+    }
+    var atual = 'preto';
+    try { atual = localStorage.getItem(KEY) || 'preto'; } catch (e) {}
+    aplicar(atual);
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-theme-opt]');
+      if (!b) return;
+      aplicar(b.dataset.themeOpt);
+      try { localStorage.setItem(KEY, b.dataset.themeOpt); } catch (e) {}
+    });
+  })();
 </script>
 </body>
 </html>
